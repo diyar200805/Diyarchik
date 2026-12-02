@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>11. Поиск товара</title>
+</head>
+<body>
+  <pre id="out"></pre>
+
+  <script>
+    // Словарь кодов и цен
+    const prices = {
+      "A101": 1200,
+      "B205": 450.5,
+      "C309": 890
+    };
+
+    // Словарь кодов и цен -> вернуть цену или None (null) при отсутствии
+    function findPrice(catalog, code) {
+      if (Object.prototype.hasOwnProperty.call(catalog, code)) {
+        return catalog[code];
+      }
+      return null; // аналог None при отсутствии товара
+    }
+
+    const testCodes = ["A101", "B205", "C309", "X999", ""];
+    const lines = testCodes.map((code) => {
+      const price = findPrice(prices, code);
+      const displayValue = price === null ? "None" : price;
+      return `findPrice("${code}") => ${displayValue}`;
+    });
+
+    document.getElementById("out").textContent = lines.join("\n");
+    console.log(lines.join("\n"));
+  </script>
+</body>
+</html>
